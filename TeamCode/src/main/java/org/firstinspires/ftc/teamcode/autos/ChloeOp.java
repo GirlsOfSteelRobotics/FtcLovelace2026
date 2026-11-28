@@ -16,6 +16,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.Constants;
+import org.firstinspires.ftc.teamcode.IntakeSubsystem;
+import org.firstinspires.ftc.teamcode.ShooterSubsystem;
 
 @Autonomous
 public class ChloeOp extends OpMode {
@@ -44,6 +46,15 @@ public class ChloeOp extends OpMode {
     private final Pose poseFifteen = p.of(35, 30, 320);
     private final Pose poseSixteen = p.of(46, 24, 290);
     private final Pose scorePose = p.of(53, 9, 90);
+    private final IntakeSubsystem intake;
+    private final ShooterSubsystem shooter;
+
+    public ChloeOp() {
+        this.intake = new IntakeSubsystem(hardwareMap);
+        this.shooter = new ShooterSubsystem(hardwareMap);
+    }
+
+
     private Path parkCurved() {
         return curve(startPose, controlPose, park).linear(startPose, park);
     }
@@ -56,25 +67,25 @@ public class ChloeOp extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 follow(follower, startToScore()),
-                follow(startPose park())
-                follow(poseOne, park())
-                follow(poseTwo, park())
-                follow(poseThree, park())
-                follow(poseFour, park())
-                follow(poseFive, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
-                follow(follower, park())
+                follow(startPose, park()),
+                follow(poseOne, park()),
+                follow(poseTwo, park()),
+                follow(poseThree, park()),
+                follow(poseFour, park()),
+                follow(poseFive, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
+                follow(follower, park()),
                 follow(follower, park())
         );
     }
@@ -85,6 +96,7 @@ public class ChloeOp extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
+
     }
     @Override
     public void start() {

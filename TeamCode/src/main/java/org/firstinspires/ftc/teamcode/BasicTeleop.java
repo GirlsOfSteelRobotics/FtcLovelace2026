@@ -4,8 +4,8 @@ import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-@TeleOp(group = "Examples", name = "GitanjaliTeleop")
-public class GitanjaliTeleop extends OpMode {
+@TeleOp(group = "Examples", name = "BasicTeleop")
+public class BasicTeleop extends OpMode {
 
     private Follower follower;
 
